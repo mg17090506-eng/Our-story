@@ -1,0 +1,1549 @@
+```html
+<!DOCTYPE html>
+<html lang="en" data-theme="cream">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#FAF6F0" id="metaThemeColor" />
+  <title>Our Story Series — A Dual-POV Love Anthology</title>
+
+  <!-- Google Fonts: Fraunces (Editorial Display), Lora (Story Prose), DM Sans (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            prose: ['Lora', 'Georgia', 'serif'],
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Theme CSS Variables */
+    :root, [data-theme="cream"] {
+      --bg-page: #FAF6F0;
+      --bg-card: #FFFFFF;
+      --bg-card-alt: #F3ECE2;
+      --bg-nav: rgba(250, 246, 240, 0.88);
+      --border-subtle: #E6DDD0;
+      --text-primary: #2B2118;
+      --text-secondary: #6B5B4B;
+      --text-muted: #9A8876;
+      --accent-warm: #B86B4B;
+      --accent-warm-soft: #F5E6DE;
+      --shadow-card: 0 4px 24px -6px rgba(43, 33, 24, 0.08);
+      --shadow-float: 0 12px 36px -8px rgba(43, 33, 24, 0.14);
+    }
+
+    [data-theme="midnight"] {
+      --bg-page: #141216;
+      --bg-card: #1E1B22;
+      --bg-card-alt: #28232E;
+      --bg-nav: rgba(20, 18, 22, 0.88);
+      --border-subtle: #322C3A;
+      --text-primary: #F4EDE4;
+      --text-secondary: #C2B6A8;
+      --text-muted: #8C7F91;
+      --accent-warm: #E09F7D;
+      --accent-warm-soft: #312426;
+      --shadow-card: 0 6px 28px -6px rgba(0, 0, 0, 0.45);
+      --shadow-float: 0 16px 40px -8px rgba(0, 0, 0, 0.65);
+    }
+
+    [data-theme="rose"] {
+      --bg-page: #FCF4F5;
+      --bg-card: #FFFFFF;
+      --bg-card-alt: #F7E8EB;
+      --bg-nav: rgba(252, 244, 245, 0.88);
+      --border-subtle: #EAD4D9;
+      --text-primary: #3A2229;
+      --text-secondary: #74505B;
+      --text-muted: #A4808B;
+      --accent-warm: #C25E7A;
+      --accent-warm-soft: #FBE4EA;
+      --shadow-card: 0 4px 24px -6px rgba(130, 50, 75, 0.08);
+      --shadow-float: 0 12px 36px -8px rgba(130, 50, 75, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .surface-alt {
+      background-color: var(--bg-card-alt);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .surface-nav {
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-color: var(--border-subtle);
+    }
+
+    .text-secondary { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+    .border-theme { border-color: var(--border-subtle); }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 999px; }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Episode cover gradients */
+    .grad-sunset { background: linear-gradient(135deg, #F6D365 0%, #FDA085 100%); }
+    .grad-lavender { background: linear-gradient(135deg, #E0C3FC 0%, #8EC5FC 100%); }
+    .grad-rosewood { background: linear-gradient(135deg, #FAD0C4 0%, #FFD1FF 100%); }
+    .grad-midnight { background: linear-gradient(135deg, #2C3E50 0%, #4CA1AF 100%); }
+    .grad-sage { background: linear-gradient(135deg, #D4FC79 0%, #96E6A1 100%); }
+    .grad-peach { background: linear-gradient(135deg, #FFECD2 0%, #FCB69F 100%); }
+    .grad-cinema { background: linear-gradient(135deg, #434343 0%, #000000 100%); }
+    .grad-berry { background: linear-gradient(135deg, #A18CD1 0%, #FBC2EB 100%); }
+
+    /* Print styling for Printable Story View */
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      header, nav, .no-print, #toastContainer { display: none !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .surface-card { box-shadow: none !important; border: 1px solid #ddd !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-12">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none max-w-xs w-full px-4 md:px-0"></div>
+
+  <!-- Top Header Navigation (Desktop & Mobile Branding) -->
+  <header class="surface-nav sticky top-0 z-40 border-b px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between no-print">
+    <div class="flex items-center gap-3 min-w-0">
+      <button onclick="navigate('series')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-white shadow-sm" style="background: linear-gradient(135deg, var(--accent-warm), #8B4A3B);">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 id="headerTitle" class="font-display font-semibold text-base sm:text-lg leading-tight truncate">Our Story Series</h1>
+          <p id="headerSubtitle" class="text-[11px] text-muted truncate">A dual-POV anthology</p>
+        </div>
+      </button>
+    </div>
+
+    <!-- Desktop Navigation Links -->
+    <nav class="hidden md:flex items-center gap-1 surface-alt p-1 rounded-full">
+      <button onclick="navigate('series')" data-nav="series" class="nav-pill px-4 py-1.5 rounded-full text-sm font-medium transition-all">Series</button>
+      <button onclick="navigate('binge')" data-nav="binge" class="nav-pill px-4 py-1.5 rounded-full text-sm font-medium transition-all">Binge Read</button>
+      <button onclick="navigate('favorites')" data-nav="favorites" class="nav-pill px-4 py-1.5 rounded-full text-sm font-medium transition-all">Favorites</button>
+      <button onclick="openRandomModal()" class="px-4 py-1.5 rounded-full text-sm font-medium text-secondary hover:opacity-80 transition-all flex items-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.678 48.678 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 003.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3l-3 3"/></svg>
+        Shuffle
+      </button>
+    </nav>
+
+    <!-- Right Utilities -->
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <!-- Sync status dot -->
+      <div id="syncIndicator" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full surface-alt text-[11px] font-medium text-secondary" title="Cloud Sync Status">
+        <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+        <span id="syncText">Connecting...</span>
+      </div>
+
+      <!-- Theme Cycle Button -->
+      <button onclick="cycleTheme()" class="p-2 rounded-full surface-alt hover:opacity-80 transition-all text-secondary" title="Switch Reading Theme" aria-label="Switch Theme">
+        <svg id="themeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+        </svg>
+      </button>
+
+      <!-- Settings Button -->
+      <button onclick="openSettingsModal()" class="p-2 rounded-full surface-alt hover:opacity-80 transition-all text-secondary" title="Partner Settings & Backup" aria-label="Settings">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+      </button>
+
+      <!-- Desktop New Entry CTA -->
+      <button onclick="openAddEntryModal()" class="hidden md:flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold text-white shadow-sm hover:opacity-90 active:scale-95 transition-all" style="background-color: var(--accent-warm);">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+        Add Entry
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Loading State -->
+    <div id="loadingView" class="flex flex-col items-center justify-center py-24 text-center">
+      <div class="w-10 h-10 rounded-full border-2 border-t-transparent animate-spin mb-4" style="border-color: var(--accent-warm); border-top-color: transparent;"></div>
+      <p class="font-display text-lg">Opening your story...</p>
+      <p class="text-sm text-muted mt-1">Syncing episodes across devices</p>
+    </div>
+
+    <!-- View: Series Overview -->
+    <section id="view-series" class="hidden space-y-6 animate-fade-up">
+      <!-- Hero Banner -->
+      <div class="surface-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full opacity-15 pointer-events-none" style="background: var(--accent-warm);"></div>
+        <div class="relative flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-2 max-w-xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium" style="background-color: var(--accent-warm-soft); color: var(--accent-warm);">
+              <span>✦</span>
+              <span id="daysCounter">Saving memories together</span>
+            </div>
+            <h2 id="heroTitle" class="font-display text-2xl sm:text-4xl font-semibold tracking-tight leading-tight">Our Story Series</h2>
+            <p id="heroSubtitle" class="font-prose italic text-secondary text-sm sm:text-base">Two points of view, one story worth re-reading forever.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openSeasonModal()" class="px-4 py-2 rounded-full surface-alt text-xs sm:text-sm font-medium hover:opacity-80 transition-all">+ New Season</button>
+            <button onclick="openEpisodeModal()" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white hover:opacity-90 transition-all" style="background-color: var(--accent-warm);">+ New Episode</button>
+          </div>
+        </div>
+        <!-- Partner Legend -->
+        <div class="mt-5 pt-4 border-t border-theme flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+          <div class="flex items-center gap-2">
+            <span id="legendDotA" class="w-3 h-3 rounded-full"></span>
+            <span id="legendNameA" class="font-medium">Him</span>
+            <span class="text-muted text-xs">(POV A)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="legendDotB" class="w-3 h-3 rounded-full"></span>
+            <span id="legendNameB" class="font-medium">Her</span>
+            <span class="text-muted text-xs">(POV B)</span>
+          </div>
+          <div class="ml-auto flex items-center gap-3 text-muted text-xs">
+            <span id="statsEpisodes">0 episodes</span>
+            <span>•</span>
+            <span id="statsEntries">0 entries</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+          </svg>
+          <input id="searchInput" type="text" oninput="renderSeries()" placeholder="Search messages, quotes, episode titles..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl surface-card text-sm focus:outline-none focus:ring-2" style="--tw-ring-color: var(--accent-warm);" />
+        </div>
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+          <select id="filterSeason" onchange="renderSeries()" class="px-3 py-2.5 rounded-2xl surface-card text-xs sm:text-sm focus:outline-none shrink-0">
+            <option value="all">All Seasons</option>
+          </select>
+          <select id="filterMood" onchange="renderSeries()" class="px-3 py-2.5 rounded-2xl surface-card text-xs sm:text-sm focus:outline-none shrink-0">
+            <option value="all">All Moods</option>
+            <option value="Butterflies">Butterflies</option>
+            <option value="Funny">Funny</option>
+            <option value="First Crush">First Crush</option>
+            <option value="Core Memory">Core Memory</option>
+            <option value="Late Night Talk">Late Night Talk</option>
+            <option value="Plot Twist">Plot Twist</option>
+          </select>
+          <select id="filterPOV" onchange="renderSeries()" class="px-3 py-2.5 rounded-2xl surface-card text-xs sm:text-sm focus:outline-none shrink-0">
+            <option value="all">Both POVs</option>
+            <option value="A">Only POV A</option>
+            <option value="B">Only POV B</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Seasons & Episodes Container -->
+      <div id="seasonsContainer" class="space-y-8"></div>
+    </section>
+
+    <!-- View: Episode Detail Reader -->
+    <section id="view-episode" class="hidden space-y-6 animate-fade-up"></section>
+
+    <!-- View: Binge Read Mode -->
+    <section id="view-binge" class="hidden animate-fade-up"></section>
+
+    <!-- View: Favorites / Starred Quotes -->
+    <section id="view-favorites" class="hidden space-y-6 animate-fade-up">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold">Starred &amp; Favorite Lines</h2>
+          <p class="text-sm text-secondary mt-0.5">The moments you never want to forget.</p>
+        </div>
+        <button onclick="openRandomModal()" class="self-start sm:self-auto px-4 py-2 rounded-full surface-card text-sm font-medium hover:opacity-80 transition-all flex items-center gap-2">
+          <span>🎲</span> Random Memory
+        </button>
+      </div>
+      <div id="favoritesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Navigation Bar (Mobile) -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 surface-nav border-t px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] flex items-center justify-around no-print">
+    <button onclick="navigate('series')" data-mnav="series" class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+      Series
+    </button>
+    <button onclick="navigate('binge')" data-mnav="binge" class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
+      Binge
+    </button>
+    <button onclick="openAddEntryModal()" class="flex flex-col items-center justify-center -mt-5 w-12 h-12 rounded-full text-white shadow-lg active:scale-95 transition-transform" style="background-color: var(--accent-warm);" aria-label="Add Entry">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+    </button>
+    <button onclick="navigate('favorites')" data-mnav="favorites" class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+      Starred
+    </button>
+    <button onclick="openRandomModal()" class="mnav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-[11px] font-medium text-secondary">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.678 48.678 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 003.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3l-3 3"/></svg>
+      Shuffle
+    </button>
+  </nav>
+
+  <!-- Generic Reusable Modal Overlay -->
+  <div id="modalOverlay" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm no-print">
+    <div id="modalContent" class="surface-card rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 shadow-2xl animate-fade-up"></div>
+  </div>
+
+  <!-- Firebase + App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Environment globals
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'our-story-series-default';
+    const hasFirebaseConfig = typeof __firebase_config !== 'undefined';
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let useCloud = false;
+
+    // App State
+    const state = {
+      view: 'series',
+      activeEpisodeId: null,
+      episodeViewMode: 'split', // 'split' | 'timeline'
+      mobilePOVTab: 'A', // 'A' | 'B' | 'all'
+      bingeIndex: 0,
+      theme: 'cream',
+      settings: {
+        title: 'Our Story Series',
+        subtitle: 'Two points of view, one story worth re-reading forever.',
+        partnerAName: 'Him',
+        partnerAColor: '#4A7C9B',
+        partnerBName: 'Her',
+        partnerBColor: '#C46D85',
+        startDate: '2024-02-14',
+      },
+      seasons: [],
+      episodes: [],
+      entries: [],
+    };
+
+    const THEMES = ['cream', 'midnight', 'rose'];
+    const MOOD_STYLES = {
+      'Butterflies': 'bg-amber-100/80 text-amber-900 border-amber-200',
+      'Funny': 'bg-emerald-100/80 text-emerald-900 border-emerald-200',
+      'First Crush': 'bg-rose-100/80 text-rose-900 border-rose-200',
+      'Core Memory': 'bg-indigo-100/80 text-indigo-900 border-indigo-200',
+      'Late Night Talk': 'bg-slate-200/80 text-slate-900 border-slate-300',
+      'Plot Twist': 'bg-purple-100/80 text-purple-900 border-purple-200',
+    };
+    const GRADIENTS = [
+      { id: 'grad-sunset', label: 'Golden Hour' },
+      { id: 'grad-rosewood', label: 'Soft Rose' },
+      { id: 'grad-lavender', label: 'Daydream' },
+      { id: 'grad-peach', label: 'Warm Peach' },
+      { id: 'grad-sage', label: 'Fresh Start' },
+      { id: 'grad-berry', label: 'Twilight' },
+      { id: 'grad-midnight', label: 'Late Night' },
+      { id: 'grad-cinema', label: 'Noir Cinema' },
+    ];
+    const REACTION_EMOJIS = ['❤️', '😂', '✨', '🥹'];
+
+    // Starter Sample Data (clearly labeled as sample)
+    function getSampleData() {
+      const now = Date.now();
+      return {
+        seasons: [
+          { id: 's1', number: 1, title: 'The Beginning', description: 'Sample season — how two strangers crossed paths.' },
+          { id: 's2', number: 2, title: 'Falling Slowly', description: 'Sample season — late-night talks and quiet realizations.' },
+        ],
+        episodes: [
+          {
+            id: 'ep1',
+            seasonId: 's1',
+            number: 1,
+            title: 'The First Glance (Sample)',
+            date: 'October 2024',
+            mood: 'First Crush',
+            gradient: 'grad-sunset',
+            emoji: '☕',
+            soundtrackTitle: 'Sunset Lover — Petit Biscuit',
+            soundtrackUrl: 'https://open.spotify.com/',
+            createdAt: now - 300000,
+          },
+          {
+            id: 'ep2',
+            seasonId: 's1',
+            number: 2,
+            title: 'The First Real Conversation (Sample)',
+            date: 'October 2024',
+            mood: 'Funny',
+            gradient: 'grad-peach',
+            emoji: '💬',
+            soundtrackTitle: '',
+            soundtrackUrl: '',
+            createdAt: now - 200000,
+          },
+          {
+            id: 'ep3',
+            seasonId: 's2',
+            number: 1,
+            title: '2 AM & Still Typing (Sample)',
+            date: 'November 2024',
+            mood: 'Late Night Talk',
+            gradient: 'grad-midnight',
+            emoji: '🌙',
+            soundtrackTitle: 'Apocalypse — Cigarettes After Sex',
+            soundtrackUrl: '',
+            createdAt: now - 100000,
+          },
+        ],
+        entries: [
+          {
+            id: 'ent1',
+            episodeId: 'ep1',
+            pov: 'A',
+            text: "I walked in just to grab a coffee and leave, and then I noticed you laughing at your friend's joke by the window. I forgot what I was going to order and panicked by asking for the exact thing I never drink.",
+            sourceLabel: 'Sample Note • First Draft',
+            starred: true,
+            reactions: { '❤️': 1, '😂': 1 },
+            createdAt: now - 290000,
+          },
+          {
+            id: 'ent2',
+            episodeId: 'ep1',
+            pov: 'B',
+            text: "I totally caught you looking over! I thought you were just waiting for someone else. When you stumbled over your coffee order I had to hide my smile behind my cup.",
+            sourceLabel: 'Sample WhatsApp • 10:14 PM',
+            starred: true,
+            reactions: { '✨': 1, '🥹': 1 },
+            createdAt: now - 280000,
+          },
+          {
+            id: 'ent3',
+            episodeId: 'ep2',
+            pov: 'A',
+            text: "You texted me a terrible pun about our favorite show and somehow a two-minute reply turned into three hours of sending voice notes back and forth.",
+            sourceLabel: 'Sample Chat • 8:42 PM',
+            starred: false,
+            reactions: { '😂': 2 },
+            createdAt: now - 190000,
+          },
+          {
+            id: 'ent4',
+            episodeId: 'ep2',
+            pov: 'B',
+            text: "Excuse me, that pun was elite! I remember walking around my room grinning at my phone thinking, 'Okay, he's actually really easy to talk to.'",
+            sourceLabel: 'Sample Chat • 8:45 PM',
+            starred: false,
+            reactions: { '❤️': 1 },
+            createdAt: now - 180000,
+          },
+          {
+            id: 'ent5',
+            episodeId: 'ep3',
+            pov: 'A',
+            text: "I kept saying 'okay, last song and then we sleep,' and then I'd send you another one just so the night wouldn't end.",
+            sourceLabel: 'Sample Memory • 2:11 AM',
+            starred: true,
+            reactions: { '🥹': 2 },
+            createdAt: now - 90000,
+          },
+          {
+            id: 'ent6',
+            episodeId: 'ep3',
+            pov: 'B',
+            text: "That was the exact night I realized I was falling for you. Everything felt quiet and safe, like I'd known you for years.",
+            sourceLabel: 'Sample Memory • 2:15 AM',
+            starred: true,
+            reactions: { '❤️': 2, '✨': 1 },
+            createdAt: now - 80000,
+          },
+        ],
+      };
+    }
+
+    // --- Utility Helpers ---
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-sm font-medium flex items-center gap-2 border animate-fade-up surface-card';
+      const icon = type === 'success' ? '✦' : type === 'error' ? '!' : '•';
+      el.innerHTML = `<span style="color: var(--accent-warm);">${icon}</span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function setSyncStatus(mode, text) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncText');
+      if (!dot || !label) return;
+      dot.classList.remove('animate-pulse', 'bg-amber-500', 'bg-emerald-500', 'bg-sky-500');
+      if (mode === 'cloud') dot.classList.add('bg-emerald-500');
+      else if (mode === 'local') dot.classList.add('bg-sky-500');
+      else dot.classList.add('bg-amber-500', 'animate-pulse');
+      label.textContent = text;
+    }
+
+    function hexToRgba(hex, alpha = 0.12) {
+      try {
+        const clean = hex.replace('#', '');
+        const r = parseInt(clean.substring(0, 2), 16);
+        const g = parseInt(clean.substring(2, 4), 16);
+        const b = parseInt(clean.substring(4, 6), 16);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      } catch {
+        return `rgba(184, 107, 75, ${alpha})`;
+      }
+    }
+
+    // --- Cloud Sync Operations (Strict Paths) ---
+    function getPublicDocRef(collectionName, docId) {
+      return doc(db, 'artifacts', appId, 'public', 'data', collectionName, docId);
+    }
+    function getPublicColRef(collectionName) {
+      return collection(db, 'artifacts', appId, 'public', 'data', collectionName);
+    }
+
+    async function saveRecord(colName, record) {
+      if (useCloud && currentUser) {
+        try {
+          await setDoc(getPublicDocRef(colName, record.id), record);
+        } catch (err) {
+          console.error(`Error saving to ${colName}:`, err);
+          showToast('Cloud sync failed. Try again.', 'error');
+        }
+      }
+    }
+
+    async function removeRecord(colName, id) {
+      if (useCloud && currentUser) {
+        try {
+          await deleteDoc(getPublicDocRef(colName, id));
+        } catch (err) {
+          console.error(`Error deleting from ${colName}:`, err);
+          showToast('Could not delete from cloud.', 'error');
+        }
+      }
+    }
+
+    async function initApp() {
+      // Load theme preference from memory/fallback
+      applyTheme(state.theme);
+
+      if (hasFirebaseConfig) {
+        try {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          db = getFirestore(app);
+          auth = getAuth(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+          currentUser = auth.currentUser;
+
+          if (currentUser) {
+            useCloud = true;
+            setSyncStatus('cloud', 'Live Sync');
+            attachListeners();
+            return;
+          }
+        } catch (err) {
+          console.warn('Cloud init fallback:', err);
+        }
+      }
+
+      // Fallback to in-memory starter data if no Firebase config
+      useCloud = false;
+      setSyncStatus('local', 'Demo Mode');
+      const sample = getSampleData();
+      state.seasons = sample.seasons;
+      state.episodes = sample.episodes;
+      state.entries = sample.entries;
+      finishLoading();
+    }
+
+    function attachListeners() {
+      let seededCheckDone = false;
+      let loadedFlags = { settings: false, seasons: false, episodes: false, entries: false };
+
+      const checkReady = () => {
+        if (loadedFlags.settings && loadedFlags.seasons && loadedFlags.episodes && loadedFlags.entries) {
+          if (!seededCheckDone) {
+            seededCheckDone = true;
+            if (state.seasons.length === 0 && state.episodes.length === 0) {
+              seedSampleDataToCloud();
+            }
+          }
+          finishLoading();
+        }
+      };
+
+      onSnapshot(getPublicDocRef('settings', 'main'), (snap) => {
+        if (snap.exists()) {
+          state.settings = { ...state.settings, ...snap.data() };
+        }
+        loadedFlags.settings = true;
+        checkReady();
+      }, (err) => { console.error(err); loadedFlags.settings = true; checkReady(); });
+
+      onSnapshot(getPublicColRef('seasons'), (snap) => {
+        state.seasons = snap.docs.map(d => d.data()).sort((a, b) => (a.number || 0) - (b.number || 0));
+        loadedFlags.seasons = true;
+        checkReady();
+      }, (err) => { console.error(err); loadedFlags.seasons = true; checkReady(); });
+
+      onSnapshot(getPublicColRef('episodes'), (snap) => {
+        state.episodes = snap.docs.map(d => d.data()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        loadedFlags.episodes = true;
+        checkReady();
+      }, (err) => { console.error(err); loadedFlags.episodes = true; checkReady(); });
+
+      onSnapshot(getPublicColRef('entries'), (snap) => {
+        state.entries = snap.docs.map(d => d.data()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        loadedFlags.entries = true;
+        checkReady();
+      }, (err) => { console.error(err); loadedFlags.entries = true; checkReady(); });
+    }
+
+    async function seedSampleDataToCloud() {
+      const sample = getSampleData();
+      state.seasons = sample.seasons;
+      state.episodes = sample.episodes;
+      state.entries = sample.entries;
+      for (const s of sample.seasons) await saveRecord('seasons', s);
+      for (const e of sample.episodes) await saveRecord('episodes', e);
+      for (const m of sample.entries) await saveRecord('entries', m);
+      await saveRecord('settings', { id: 'main', ...state.settings });
+    }
+
+    function finishLoading() {
+      document.getElementById('loadingView').classList.add('hidden');
+      renderHeaderAndSettings();
+      renderCurrentView();
+    }
+
+    // --- Theme Switcher ---
+    window.cycleTheme = function() {
+      const idx = THEMES.indexOf(state.theme);
+      const next = THEMES[(idx + 1) % THEMES.length];
+      applyTheme(next);
+      const labels = { cream: 'Warm Cream Paper', midnight: 'Midnight Cinema', rose: 'Soft Rose Blush' };
+      showToast(`Theme: ${labels[next]}`);
+    };
+
+    function applyTheme(themeName) {
+      state.theme = themeName;
+      document.documentElement.setAttribute('data-theme', themeName);
+      const colors = { cream: '#FAF6F0', midnight: '#141216', rose: '#FCF4F5' };
+      document.getElementById('metaThemeColor').setAttribute('content', colors[themeName] || '#FAF6F0');
+    }
+
+    // --- Navigation ---
+    window.navigate = function(view, episodeId = null) {
+      state.view = view;
+      if (episodeId) state.activeEpisodeId = episodeId;
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    function renderCurrentView() {
+      ['series', 'episode', 'binge', 'favorites'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+      });
+      document.getElementById(`view-${state.view}`).classList.remove('hidden');
+
+      // Update active nav pills
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const active = btn.dataset.nav === state.view || (state.view === 'episode' && btn.dataset.nav === 'series');
+        btn.style.backgroundColor = active ? 'var(--bg-card)' : 'transparent';
+        btn.style.color = active ? 'var(--text-primary)' : 'var(--text-secondary)';
+        btn.style.boxShadow = active ? '0 1px 4px rgba(0,0,0,0.08)' : 'none';
+      });
+      document.querySelectorAll('.mnav-btn[data-mnav]').forEach(btn => {
+        const active = btn.dataset.mnav === state.view || (state.view === 'episode' && btn.dataset.mnav === 'series');
+        btn.style.color = active ? 'var(--accent-warm)' : 'var(--text-secondary)';
+      });
+
+      if (state.view === 'series') renderSeries();
+      else if (state.view === 'episode') renderEpisodeDetail();
+      else if (state.view === 'binge') renderBingeMode();
+      else if (state.view === 'favorites') renderFavorites();
+    }
+
+    function renderHeaderAndSettings() {
+      const s = state.settings;
+      document.getElementById('headerTitle').textContent = s.title;
+      document.getElementById('heroTitle').textContent = s.title;
+      document.getElementById('heroSubtitle').textContent = s.subtitle;
+      document.getElementById('headerSubtitle').textContent = `${s.partnerAName} & ${s.partnerBName}`;
+      document.getElementById('legendNameA').textContent = s.partnerAName;
+      document.getElementById('legendNameB').textContent = s.partnerBName;
+      document.getElementById('legendDotA').style.backgroundColor = s.partnerAColor;
+      document.getElementById('legendDotB').style.backgroundColor = s.partnerBColor;
+
+      if (s.startDate) {
+        const diff = Math.max(0, Math.floor((Date.now() - new Date(s.startDate).getTime()) / (1000 * 60 * 60 * 24)));
+        document.getElementById('daysCounter').textContent = `Day ${diff.toLocaleString()} • Saving memories since ${s.startDate}`;
+      }
+    }
+
+    // --- Helper: Sorted Episodes Flat List ---
+    function getOrderedEpisodes() {
+      const seasonMap = new Map(state.seasons.map(s => [s.id, s.number || 0]));
+      return [...state.episodes].sort((a, b) => {
+        const sA = seasonMap.get(a.seasonId) || 99;
+        const sB = seasonMap.get(b.seasonId) || 99;
+        if (sA !== sB) return sA - sB;
+        return (a.number || 0) - (b.number || 0);
+      });
+    }
+
+    // --- Render Series Overview ---
+    window.renderSeries = function() {
+      const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      const seasonFilter = document.getElementById('filterSeason')?.value || 'all';
+      const moodFilter = document.getElementById('filterMood')?.value || 'all';
+      const povFilter = document.getElementById('filterPOV')?.value || 'all';
+
+      // Populate Season filter dropdown
+      const seasonSelect = document.getElementById('filterSeason');
+      if (seasonSelect) {
+        const current = seasonSelect.value;
+        seasonSelect.innerHTML = `<option value="all">All Seasons</option>` +
+          state.seasons.map(s => `<option value="${s.id}">Season ${s.number}: ${escapeHtml(s.title)}</option>`).join('');
+        seasonSelect.value = state.seasons.some(s => s.id === current) ? current : 'all';
+      }
+
+      document.getElementById('statsEpisodes').textContent = `${state.episodes.length} ${state.episodes.length === 1 ? 'episode' : 'episodes'}`;
+      document.getElementById('statsEntries').textContent = `${state.entries.length} ${state.entries.length === 1 ? 'entry' : 'entries'}`;
+
+      const container = document.getElementById('seasonsContainer');
+      const filteredSeasons = state.seasons.filter(s => seasonFilter === 'all' || s.id === seasonFilter);
+
+      if (filteredSeasons.length === 0) {
+        container.innerHTML = `
+          <div class="surface-card rounded-3xl p-10 text-center">
+            <p class="font-display text-xl mb-2">Your blank book awaits</p>
+            <p class="text-sm text-secondary mb-5">Create your first Season to start saving episodes together.</p>
+            <button onclick="openSeasonModal()" class="px-5 py-2.5 rounded-full text-sm font-semibold text-white" style="background-color: var(--accent-warm);">+ Create Season 1</button>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filteredSeasons.map(season => {
+        const eps = state.episodes
+          .filter(ep => ep.seasonId === season.id)
+          .sort((a, b) => (a.number || 0) - (b.number || 0))
+          .filter(ep => {
+            if (moodFilter !== 'all' && ep.mood !== moodFilter) return false;
+            const epEntries = state.entries.filter(m => m.episodeId === ep.id);
+            if (povFilter !== 'all' && !epEntries.some(m => m.pov === povFilter)) return false;
+            if (!query) return true;
+            const inEp = (ep.title || '').toLowerCase().includes(query) || (ep.mood || '').toLowerCase().includes(query);
+            const inEntries = epEntries.some(m => (m.text || '').toLowerCase().includes(query) || (m.sourceLabel || '').toLowerCase().includes(query));
+            return inEp || inEntries;
+          });
+
+        if (eps.length === 0 && (query || moodFilter !== 'all' || povFilter !== 'all')) return '';
+
+        return `
+          <div class="space-y-4">
+            <div class="flex items-end justify-between border-b border-theme pb-2.5">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-widest" style="color: var(--accent-warm);">Season ${season.number}</p>
+                <h3 class="font-display text-xl sm:text-2xl font-semibold">${escapeHtml(season.title)}</h3>
+                ${season.description ? `<p class="text-xs sm:text-sm text-secondary mt-0.5">${escapeHtml(season.description)}</p>` : ''}
+              </div>
+              <button onclick="openEpisodeModal('${season.id}')" class="text-xs font-medium text-secondary hover:opacity-75 px-3 py-1.5 rounded-full surface-alt shrink-0">+ Episode</button>
+            </div>
+
+            ${eps.length === 0 ? `
+              <div class="surface-alt rounded-2xl p-6 text-center text-sm text-muted">
+                No episodes in this season yet. Add your first memory!
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${eps.map(ep => {
+                  const epEntries = state.entries.filter(m => m.episodeId === ep.id);
+                  const countA = epEntries.filter(m => m.pov === 'A').length;
+                  const countB = epEntries.filter(m => m.pov === 'B').length;
+                  const preview = epEntries[0]?.text || 'No messages pasted yet — tap to add your story.';
+                  const moodClass = MOOD_STYLES[ep.mood] || 'bg-stone-100 text-stone-800 border-stone-200';
+                  return `
+                    <article onclick="navigate('episode', '${ep.id}')" class="surface-card rounded-3xl overflow-hidden cursor-pointer hover:-translate-y-0.5 flex flex-col group">
+                      <div class="${ep.gradient || 'grad-sunset'} h-24 p-4 flex items-start justify-between relative">
+                        <span class="px-2.5 py-1 rounded-full bg-black/25 backdrop-blur-sm text-white text-[11px] font-semibold tracking-wide">S${season.number} · E${ep.number}</span>
+                        <span class="text-3xl drop-shadow-sm">${ep.emoji || '✨'}</span>
+                      </div>
+                      <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${moodClass}">${escapeHtml(ep.mood || 'Memory')}</span>
+                          <span class="text-[11px] text-muted">${escapeHtml(ep.date || '')}</span>
+                        </div>
+                        <h4 class="font-display text-lg font-semibold leading-snug mb-2 group-hover:opacity-80 transition-opacity">${escapeHtml(ep.title)}</h4>
+                        <p class="font-prose text-xs sm:text-sm text-secondary line-clamp-2 flex-1">${escapeHtml(preview)}</p>
+                        <div class="mt-4 pt-3 border-t border-theme flex items-center justify-between text-[11px] text-muted">
+                          <div class="flex items-center gap-3">
+                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:${state.settings.partnerAColor}"></span>${countA}</span>
+                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:${state.settings.partnerBColor}"></span>${countB}</span>
+                          </div>
+                          ${ep.soundtrackTitle ? `<span class="truncate max-w-[130px]" title="${escapeHtml(ep.soundtrackTitle)}">♪ ${escapeHtml(ep.soundtrackTitle)}</span>` : `<span>${epEntries.length} lines</span>`}
+                        </div>
+                      </div>
+                    </article>`;
+                }).join('')}
+              </div>
+            `}
+          </div>`;
+      }).join('');
+    };
+
+    // --- Render Episode Detail (Split POV & Timeline) ---
+    window.renderEpisodeDetail = function() {
+      const ep = state.episodes.find(e => e.id === state.activeEpisodeId);
+      if (!ep) { navigate('series'); return; }
+      const season = state.seasons.find(s => s.id === ep.seasonId);
+      const entries = state.entries.filter(m => m.episodeId === ep.id).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      const entriesA = entries.filter(m => m.pov === 'A');
+      const entriesB = entries.filter(m => m.pov === 'B');
+      const moodClass = MOOD_STYLES[ep.mood] || 'bg-stone-100 text-stone-800 border-stone-200';
+
+      const container = document.getElementById('view-episode');
+      container.innerHTML = `
+        <div class="flex items-center justify-between gap-2 no-print">
+          <button onclick="navigate('series')" class="inline-flex items-center gap-1.5 text-sm font-medium text-secondary hover:opacity-75 px-3 py-1.5 rounded-full surface-alt">
+            ← All Episodes
+          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="openEpisodeModal('${ep.seasonId}', '${ep.id}')" class="text-xs font-medium text-secondary px-3 py-1.5 rounded-full surface-alt hover:opacity-80">Edit Episode</button>
+            <button onclick="deleteEpisode('${ep.id}')" class="text-xs font-medium text-rose-600 px-3 py-1.5 rounded-full surface-alt hover:opacity-80">Delete</button>
+          </div>
+        </div>
+
+        <!-- Episode Banner -->
+        <div class="surface-card rounded-3xl overflow-hidden">
+          <div class="${ep.gradient || 'grad-sunset'} px-6 py-8 sm:px-8 sm:py-10 text-white relative">
+            <div class="flex items-center justify-between gap-4">
+              <div class="space-y-2">
+                <p class="text-xs font-semibold uppercase tracking-widest opacity-90">Season ${season?.number || 1} · Episode ${ep.number}</p>
+                <h2 class="font-display text-2xl sm:text-4xl font-semibold leading-tight drop-shadow-sm">${escapeHtml(ep.title)}</h2>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <span class="px-3 py-0.5 rounded-full text-xs font-medium bg-white/25 backdrop-blur-sm">${escapeHtml(ep.mood || 'Memory')}</span>
+                  ${ep.date ? `<span class="text-xs opacity-90">• ${escapeHtml(ep.date)}</span>` : ''}
+                </div>
+              </div>
+              <span class="text-5xl sm:text-6xl drop-shadow-md">${ep.emoji || '✨'}</span>
+            </div>
+            ${ep.soundtrackTitle ? `
+              <div class="mt-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/25 backdrop-blur-sm text-xs">
+                <span>♪ Soundtrack:</span>
+                ${ep.soundtrackUrl ? `<a href="${escapeHtml(ep.soundtrackUrl)}" target="_blank" rel="noopener" class="underline font-medium">${escapeHtml(ep.soundtrackTitle)}</a>` : `<span class="font-medium">${escapeHtml(ep.soundtrackTitle)}</span>`}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- View Toggle & Add Entry Toolbar -->
+          <div class="px-4 sm:px-6 py-3 border-t border-theme flex flex-wrap items-center justify-between gap-3 no-print">
+            <div class="hidden md:flex items-center gap-1 surface-alt p-1 rounded-full">
+              <button onclick="setEpisodeViewMode('split')" class="px-3.5 py-1 rounded-full text-xs font-medium transition-all ${state.episodeViewMode === 'split' ? 'surface-card shadow-sm' : 'text-secondary'}">Split POV</button>
+              <button onclick="setEpisodeViewMode('timeline')" class="px-3.5 py-1 rounded-full text-xs font-medium transition-all ${state.episodeViewMode === 'timeline' ? 'surface-card shadow-sm' : 'text-secondary'}">Timeline</button>
+            </div>
+            <!-- Mobile POV Tabs -->
+            <div class="flex md:hidden items-center gap-1 surface-alt p-1 rounded-full">
+              <button onclick="setMobilePOV('A')" class="px-3 py-1 rounded-full text-xs font-medium ${state.mobilePOVTab === 'A' ? 'surface-card shadow-sm' : 'text-secondary'}">${escapeHtml(state.settings.partnerAName)}</button>
+              <button onclick="setMobilePOV('B')" class="px-3 py-1 rounded-full text-xs font-medium ${state.mobilePOVTab === 'B' ? 'surface-card shadow-sm' : 'text-secondary'}">${escapeHtml(state.settings.partnerBName)}</button>
+              <button onclick="setMobilePOV('all')" class="px-3 py-1 rounded-full text-xs font-medium ${state.mobilePOVTab === 'all' ? 'surface-card shadow-sm' : 'text-secondary'}">Both</button>
+            </div>
+
+            <button onclick="openAddEntryModal('${ep.id}')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-white hover:opacity-90 transition-all" style="background-color: var(--accent-warm);">
+              + Paste / Write POV
+            </button>
+          </div>
+        </div>
+
+        <!-- Messages Content -->
+        <div class="${state.episodeViewMode === 'split' ? 'hidden md:grid md:grid-cols-2 md:gap-6' : 'hidden'}">
+          <div class="space-y-4">
+            <div class="flex items-center gap-2 px-1">
+              <span class="w-3 h-3 rounded-full" style="background:${state.settings.partnerAColor}"></span>
+              <h3 class="font-display text-lg font-semibold">${escapeHtml(state.settings.partnerAName)}'s POV</h3>
+              <span class="text-xs text-muted">(${entriesA.length})</span>
+            </div>
+            ${entriesA.length ? entriesA.map(renderEntryCard).join('') : `<div class="surface-alt rounded-2xl p-6 text-center text-sm text-muted">No entries from ${escapeHtml(state.settings.partnerAName)} yet.</div>`}
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-center gap-2 px-1">
+              <span class="w-3 h-3 rounded-full" style="background:${state.settings.partnerBColor}"></span>
+              <h3 class="font-display text-lg font-semibold">${escapeHtml(state.settings.partnerBName)}'s POV</h3>
+              <span class="text-xs text-muted">(${entriesB.length})</span>
+            </div>
+            ${entriesB.length ? entriesB.map(renderEntryCard).join('') : `<div class="surface-alt rounded-2xl p-6 text-center text-sm text-muted">No entries from ${escapeHtml(state.settings.partnerBName)} yet.</div>`}
+          </div>
+        </div>
+
+        <!-- Timeline View (Desktop toggle & Mobile) -->
+        <div class="${state.episodeViewMode === 'timeline' ? 'block max-w-3xl mx-auto space-y-4' : 'block md:hidden space-y-4'}">
+          ${(() => {
+            const list = state.episodeViewMode === 'timeline' ? entries :
+              (state.mobilePOVTab === 'A' ? entriesA : state.mobilePOVTab === 'B' ? entriesB : entries);
+            return list.length ? list.map(renderEntryCard).join('') : `<div class="surface-alt rounded-2xl p-8 text-center text-sm text-muted">No messages here yet. Tap "+ Paste / Write POV" to add the first line!</div>`;
+          })()}
+        </div>
+      `;
+    };
+
+    function renderEntryCard(entry) {
+      const isA = entry.pov === 'A';
+      const color = isA ? state.settings.partnerAColor : state.settings.partnerBColor;
+      const name = isA ? state.settings.partnerAName : state.settings.partnerBName;
+      const reactions = entry.reactions || {};
+
+      return `
+        <div class="surface-card rounded-3xl p-5 sm:p-6 relative transition-all" style="border-left: 4px solid ${color}; background-color: var(--bg-card);">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style="background:${hexToRgba(color, 0.14)}; color:${color};">${escapeHtml(name)}</span>
+              ${entry.sourceLabel ? `<span class="text-[11px] text-muted truncate">${escapeHtml(entry.sourceLabel)}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-1 no-print shrink-0">
+              <button onclick="toggleStar('${entry.id}')" class="p-1.5 rounded-full hover:bg-black/5 transition-all" title="${entry.starred ? 'Unstar' : 'Star favorite'}">
+                ${entry.starred ? '⭐' : '<span class="opacity-35 hover:opacity-100">☆</span>'}
+              </button>
+              <button onclick="openAddEntryModal('${entry.episodeId}', '${entry.id}')" class="p-1.5 rounded-full hover:bg-black/5 text-muted text-xs" title="Edit">✎</button>
+              <button onclick="deleteEntry('${entry.id}')" class="p-1.5 rounded-full hover:bg-black/5 text-muted text-xs" title="Delete">✕</button>
+            </div>
+          </div>
+          <p class="font-prose text-sm sm:text-[15.5px] leading-relaxed whitespace-pre-wrap">${escapeHtml(entry.text)}</p>
+          <div class="mt-4 pt-3 border-t border-theme flex flex-wrap items-center gap-1.5 no-print">
+            ${REACTION_EMOJIS.map(emoji => {
+              const count = reactions[emoji] || 0;
+              return `
+                <button onclick="toggleReaction('${entry.id}', '${emoji}')" class="px-2.5 py-1 rounded-full text-xs flex items-center gap-1 border transition-all ${count > 0 ? 'surface-alt border-theme font-medium' : 'border-transparent opacity-55 hover:opacity-100'}">
+                  <span>${emoji}</span>${count > 0 ? `<span>${count}</span>` : ''}
+                </button>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    window.setEpisodeViewMode = function(mode) {
+      state.episodeViewMode = mode;
+      renderEpisodeDetail();
+    };
+    window.setMobilePOV = function(tab) {
+      state.mobilePOVTab = tab;
+      renderEpisodeDetail();
+    };
+
+    // --- Binge Read Mode ---
+    window.renderBingeMode = function() {
+      const eps = getOrderedEpisodes();
+      const container = document.getElementById('view-binge');
+      if (eps.length === 0) {
+        container.innerHTML = `<div class="surface-card rounded-3xl p-10 text-center"><p class="font-display text-xl">No episodes to binge yet</p><p class="text-sm text-secondary mt-1">Add your first episode from the Series tab.</p></div>`;
+        return;
+      }
+      if (state.bingeIndex >= eps.length) state.bingeIndex = 0;
+      if (state.bingeIndex < 0) state.bingeIndex = eps.length - 1;
+      const ep = eps[state.bingeIndex];
+      const season = state.seasons.find(s => s.id === ep.seasonId);
+      const entries = state.entries.filter(m => m.episodeId === ep.id).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      const progress = Math.round(((state.bingeIndex + 1) / eps.length) * 100);
+
+      container.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-6">
+          <!-- Progress Bar -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs text-muted">
+              <span>Binge Read Mode</span>
+              <span>Episode ${state.bingeIndex + 1} of ${eps.length} (${progress}%)</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full surface-alt overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500" style="width:${progress}%; background-color: var(--accent-warm);"></div>
+            </div>
+          </div>
+
+          <!-- Chapter Card -->
+          <div class="surface-card rounded-3xl p-6 sm:p-10 space-y-8">
+            <div class="text-center space-y-2 border-b border-theme pb-6">
+              <p class="text-xs font-semibold uppercase tracking-widest" style="color: var(--accent-warm);">Season ${season?.number || 1} · Episode ${ep.number}</p>
+              <h2 class="font-display text-3xl sm:text-4xl font-semibold">${escapeHtml(ep.title)}</h2>
+              <p class="text-xs text-muted">${escapeHtml(ep.date || '')} ${ep.mood ? `• ${escapeHtml(ep.mood)}` : ''}</p>
+            </div>
+
+            <div class="space-y-6">
+              ${entries.length ? entries.map(entry => {
+                const isA = entry.pov === 'A';
+                const color = isA ? state.settings.partnerAColor : state.settings.partnerBColor;
+                const name = isA ? state.settings.partnerAName : state.settings.partnerBName;
+                return `
+                  <div class="space-y-1.5">
+                    <p class="text-xs font-semibold tracking-wide" style="color:${color};">— ${escapeHtml(name)} ${entry.sourceLabel ? `<span class="text-muted font-normal">• ${escapeHtml(entry.sourceLabel)}</span>` : ''}</p>
+                    <p class="font-prose text-base sm:text-lg leading-relaxed whitespace-pre-wrap">${escapeHtml(entry.text)}</p>
+                  </div>`;
+              }).join('') : `<p class="text-center text-sm text-muted italic py-6">This chapter is waiting for its first memory.</p>`}
+            </div>
+          </div>
+
+          <!-- Prev / Next Episode Controls -->
+          <div class="flex items-center justify-between gap-4">
+            <button onclick="stepBinge(-1)" class="px-5 py-2.5 rounded-full surface-card text-sm font-medium hover:opacity-80 transition-all">← Previous</button>
+            <button onclick="navigate('episode', '${ep.id}')" class="text-xs text-muted underline hover:opacity-75">Edit Episode</button>
+            <button onclick="stepBinge(1)" class="px-5 py-2.5 rounded-full text-sm font-semibold text-white hover:opacity-90 transition-all" style="background-color: var(--accent-warm);">Next Episode →</button>
+          </div>
+        </div>
+      `;
+    };
+
+    window.stepBinge = function(delta) {
+      state.bingeIndex += delta;
+      renderBingeMode();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // --- Favorites / Starred Quotes ---
+    window.renderFavorites = function() {
+      const starred = state.entries.filter(m => m.starred);
+      const container = document.getElementById('favoritesContainer');
+      if (starred.length === 0) {
+        container.innerHTML = `<div class="col-span-full surface-card rounded-3xl p-10 text-center"><p class="font-display text-xl mb-1">No starred lines yet</p><p class="text-sm text-secondary">Tap the ☆ icon on any favorite message to pin it here.</p></div>`;
+        return;
+      }
+      container.innerHTML = starred.map(entry => {
+        const ep = state.episodes.find(e => e.id === entry.episodeId);
+        const name = entry.pov === 'A' ? state.settings.partnerAName : state.settings.partnerBName;
+        const color = entry.pov === 'A' ? state.settings.partnerAColor : state.settings.partnerBColor;
+        return `
+          <div class="surface-card rounded-3xl p-6 flex flex-col justify-between gap-4" style="border-top: 3px solid ${color};">
+            <p class="font-prose italic text-base leading-relaxed">"${escapeHtml(entry.text)}"</p>
+            <div class="flex items-center justify-between text-xs pt-3 border-t border-theme">
+              <div>
+                <span class="font-semibold" style="color:${color};">${escapeHtml(name)}</span>
+                ${ep ? `<button onclick="navigate('episode', '${ep.id}')" class="text-muted hover:underline ml-1.5">• ${escapeHtml(ep.title)}</button>` : ''}
+              </div>
+              <button onclick="toggleStar('${entry.id}')" class="text-base" title="Unstar">⭐</button>
+            </div>
+          </div>`;
+      }).join('');
+    };
+
+    // --- Random Memory Shuffle Modal ---
+    window.openRandomModal = function() {
+      if (state.entries.length === 0) {
+        showToast('Add a few messages first to shuffle memories!');
+        return;
+      }
+      const entry = state.entries[Math.floor(Math.random() * state.entries.length)];
+      const ep = state.episodes.find(e => e.id === entry.episodeId);
+      const name = entry.pov === 'A' ? state.settings.partnerAName : state.settings.partnerBName;
+      const color = entry.pov === 'A' ? state.settings.partnerAColor : state.settings.partnerBColor;
+
+      openModal(`
+        <div class="text-center space-y-5">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium" style="background-color: var(--accent-warm-soft); color: var(--accent-warm);">
+            🎲 Random Memory Shuffle
+          </div>
+          <p class="font-prose italic text-lg sm:text-xl leading-relaxed px-2">"${escapeHtml(entry.text)}"</p>
+          <div class="text-sm">
+            <span class="font-semibold" style="color:${color};">— ${escapeHtml(name)}</span>
+            ${ep ? `<p class="text-xs text-muted mt-1">From: ${escapeHtml(ep.title)}</p>` : ''}
+          </div>
+          <div class="flex items-center justify-center gap-2 pt-2">
+            <button onclick="openRandomModal()" class="px-4 py-2 rounded-full surface-alt text-sm font-medium">Shuffle Again</button>
+            ${ep ? `<button onclick="closeModal(); navigate('episode', '${ep.id}')" class="px-4 py-2 rounded-full text-sm font-semibold text-white" style="background-color: var(--accent-warm);">Read Episode</button>` : ''}
+          </div>
+        </div>
+      `);
+    };
+
+    // --- Entry Actions ---
+    window.toggleStar = async function(entryId) {
+      const entry = state.entries.find(m => m.id === entryId);
+      if (!entry) return;
+      entry.starred = !entry.starred;
+      await saveRecord('entries', entry);
+      if (!useCloud) renderCurrentView();
+      showToast(entry.starred ? 'Added to Starred favorites!' : 'Removed from Starred');
+    };
+
+    window.toggleReaction = async function(entryId, emoji) {
+      const entry = state.entries.find(m => m.id === entryId);
+      if (!entry) return;
+      if (!entry.reactions) entry.reactions = {};
+      entry.reactions[emoji] = (entry.reactions[emoji] || 0) + 1;
+      await saveRecord('entries', entry);
+      if (!useCloud) renderCurrentView();
+    };
+
+    window.deleteEntry = async function(entryId) {
+      state.entries = state.entries.filter(m => m.id !== entryId);
+      await removeRecord('entries', entryId);
+      renderCurrentView();
+      showToast('Entry deleted');
+    };
+
+    window.deleteEpisode = async function(epId) {
+      state.episodes = state.episodes.filter(e => e.id !== epId);
+      const related = state.entries.filter(m => m.episodeId === epId);
+      state.entries = state.entries.filter(m => m.episodeId !== epId);
+      await removeRecord('episodes', epId);
+      for (const m of related) await removeRecord('entries', m.id);
+      showToast('Episode deleted');
+      navigate('series');
+    };
+
+    // --- Modals ---
+    function openModal(html) {
+      const overlay = document.getElementById('modalOverlay');
+      document.getElementById('modalContent').innerHTML = html;
+      overlay.classList.remove('hidden');
+    }
+    window.closeModal = function() {
+      document.getElementById('modalOverlay').classList.add('hidden');
+    };
+    document.getElementById('modalOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modalOverlay') closeModal();
+    });
+
+    // Modal: Add/Edit Season
+    window.openSeasonModal = function() {
+      const nextNum = state.seasons.length ? Math.max(...state.seasons.map(s => s.number || 0)) + 1 : 1;
+      openModal(`
+        <form onsubmit="submitSeason(event)" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-semibold">New Season</h3>
+            <button type="button" onclick="closeModal()" class="text-muted p-1">✕</button>
+          </div>
+          <div class="grid grid-cols-4 gap-3">
+            <div class="col-span-1">
+              <label class="block text-xs font-medium text-secondary mb-1">Season #</label>
+              <input id="sNum" type="number" min="1" value="${nextNum}" required class="w-full px-3 py-2 rounded-xl surface-alt text-sm focus:outline-none" />
+            </div>
+            <div class="col-span-3">
+              <label class="block text-xs font-medium text-secondary mb-1">Season Title</label>
+              <input id="sTitle" type="text" placeholder="e.g., The Beginning" required class="w-full px-3 py-2 rounded-xl surface-alt text-sm focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1">Short Description (optional)</label>
+            <input id="sDesc" type="text" placeholder="A brief theme for this chapter of your story..." class="w-full px-3 py-2 rounded-xl surface-alt text-sm focus:outline-none" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full surface-alt text-sm">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-full text-sm font-semibold text-white" style="background-color: var(--accent-warm);">Create Season</button>
+          </div>
+        </form>
+      `);
+    };
+
+    window.submitSeason = async function(e) {
+      e.preventDefault();
+      const s = {
+        id: uid('s'),
+        number: Number(document.getElementById('sNum').value) || 1,
+        title: document.getElementById('sTitle').value.trim(),
+        description: document.getElementById('sDesc').value.trim(),
+      };
+      state.seasons.push(s);
+      state.seasons.sort((a, b) => a.number - b.number);
+      await saveRecord('seasons', s);
+      closeModal();
+      renderCurrentView();
+      showToast(`Created Season ${s.number}: ${s.title}`, 'success');
+    };
+
+    // Modal: Add/Edit Episode
+    window.openEpisodeModal = function(defaultSeasonId = '', editEpId = null) {
+      if (state.seasons.length === 0) {
+        openSeasonModal();
+        showToast('Create a Season first!');
+        return;
+      }
+      const existing = editEpId ? state.episodes.find(e => e.id === editEpId) : null;
+      const seasonId = existing?.seasonId || defaultSeasonId || state.seasons[0].id;
+      const nextEpNum = state.episodes.filter(e => e.seasonId === seasonId).length + 1;
+
+      openModal(`
+        <form onsubmit="submitEpisode(event, '${existing ? existing.id : ''}')" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-semibold">${existing ? 'Edit Episode' : 'New Episode'}</h3>
+            <button type="button" onclick="closeModal()" class="text-muted p-1">✕</button>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1">Season</label>
+            <select id="epSeason" class="w-full px-3 py-2 rounded-xl surface-alt text-sm focus:outline-none">
+              ${state.seasons.map(s => `<option value="${s.id}" ${s.id === seasonId ? 'selected' : ''}>Season ${s.number}: ${escapeHtml(s.title)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="grid grid-cols-4 gap-3">
+            <div class="col-span-1">
+              <label class="block text-xs font-medium text-secondary mb-1">Ep #</label>
+              <input id="epNum" type="number" min="1" value="${existing ? existing.number : nextEpNum}" required class="w-full px-3 py-2 rounded-xl surface-alt text-sm focus:outline-none" />
+            </div>
+            <div class="col-span-3">
+              <label class="block text-xs font-medium text-secondary mb-1">Episode Title</label>
+              <input id="epTitle" type="text" value="${escapeHtml(existing?.title || '')}" placeholder="e.g., The Rainy Day Walk" required class="w-full px-3 py-2 rounded-xl surface-alt text-sm focus:outline-none" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-secondary mb-1">Mood Tag</label>
+              <select id="epMood" class="w-full px-3 py-2 rounded-xl surface-alt text-sm focus:outline-none">
+                ${Object.keys(MOOD_STYLES).map(m => `<option value="${m}" ${existing?.mood === m ? 'selected' : ''}>${m}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-secondary mb-1">Approx. Date</label>
+              <input id="epDate" type="text" value="${escapeHtml(existing?.date || '')}" placeholder="e.g., Nov 2024" class="w-full px-3 py-2 rounded-xl surface-alt text-sm focus:outline-none" />
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-3">
+            <div class="col-span-1">
+              <label class="block text-xs font-medium text-secondary mb-1">Emoji</label>
+              <input id="epEmoji" type="text" maxlength="2" value="${escapeHtml(existing?.emoji || '✨')}" class="w-full px-3 py-2 rounded-xl surface-alt text-sm text-center focus:outline-none" />
+            </div>
+            <div class="col-span-3">
+              <label class="block text-xs font-medium text-secondary mb-1">Cover Theme</label>
+              <select id="epGrad" class="w-full px-3 py-2 rounded-xl surface-alt text-sm focus:outline-none">
+                ${GRADIENTS.map(g => `<option value="${g.id}" ${existing?.gradient === g.id ? 'selected' : ''}>${g.label}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-secondary mb-1">Soundtrack Song (optional)</label>
+              <input id="epSong" type="text" value="${escapeHtml(existing?.soundtrackTitle || '')}" placeholder="Song — Artist" class="w-full px-3 py-2 rounded-xl surface-alt text-sm focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-secondary mb-1">Song URL (optional)</label>
+              <input id="epSongUrl" type="url" value="${escapeHtml(existing?.soundtrackUrl || '')}" placeholder="https://..." class="w-full px-3 py-2 rounded-xl surface-alt text-sm focus:outline-none" />
+            </div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full surface-alt text-sm">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-full text-sm font-semibold text-white" style="background-color: var(--accent-warm);">${existing ? 'Save Changes' : 'Create Episode'}</button>
+          </div>
+        </form>
+      `);
+    };
+
+    window.submitEpisode = async function(e, editId) {
+      e.preventDefault();
+      const existing = editId ? state.episodes.find(x => x.id === editId) : null;
+      const ep = {
+        id: existing ? existing.id : uid('ep'),
+        seasonId: document.getElementById('epSeason').value,
+        number: Number(document.getElementById('epNum').value) || 1,
+        title: document.getElementById('epTitle').value.trim(),
+        mood: document.getElementById('epMood').value,
+        date: document.getElementById('epDate').value.trim(),
+        emoji: document.getElementById('epEmoji').value.trim() || '✨',
+        gradient: document.getElementById('epGrad').value,
+        soundtrackTitle: document.getElementById('epSong').value.trim(),
+        soundtrackUrl: document.getElementById('epSongUrl').value.trim(),
+        createdAt: existing ? existing.createdAt : Date.now(),
+      };
+      if (existing) {
+        const idx = state.episodes.findIndex(x => x.id === editId);
+        state.episodes[idx] = ep;
+      } else {
+        state.episodes.push(ep);
+      }
+      await saveRecord('episodes', ep);
+      closeModal();
+      renderCurrentView();
+      showToast(existing ? 'Episode updated!' : 'New episode created!', 'success');
+    };
+
+    // Modal: Add/Edit POV Message Entry
+    window.openAddEntryModal = function(defaultEpId = '', editEntryId = null) {
+      const eps = getOrderedEpisodes();
+      if (eps.length === 0) {
+        openEpisodeModal();
+        return;
+      }
+      const existing = editEntryId ? state.entries.find(m => m.id === editEntryId) : null;
+      const epId = existing?.episodeId || defaultEpId || state.activeEpisodeId || eps[eps.length - 1].id;
+      const pov = existing?.pov || 'A';
+
+      openModal(`
+        <form onsubmit="submitEntry(event, '${existing ? existing.id : ''}')" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-semibold">${existing ? 'Edit POV Entry' : 'Paste or Write a POV'}</h3>
+            <button type="button" onclick="closeModal()" class="text-muted p-1">✕</button>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1">Episode</label>
+            <select id="entEp" class="w-full px-3 py-2 rounded-xl surface-alt text-sm focus:outline-none">
+              ${eps.map(ep => {
+                const s = state.seasons.find(x => x.id === ep.seasonId);
+                return `<option value="${ep.id}" ${ep.id === epId ? 'selected' : ''}>S${s?.number || 1} E${ep.number}: ${escapeHtml(ep.title)}</option>`;
+              }).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1.5">Whose Point of View?</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="povChoice" value="A" ${pov === 'A' ? 'checked' : ''} class="peer sr-only" />
+                <div class="px-3 py-2.5 rounded-xl border text-center text-sm font-medium surface-alt peer-checked:ring-2 transition-all" style="--tw-ring-color:${state.settings.partnerAColor}">
+                  ${escapeHtml(state.settings.partnerAName)}
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="povChoice" value="B" ${pov === 'B' ? 'checked' : ''} class="peer sr-only" />
+                <div class="px-3 py-2.5 rounded-xl border text-center text-sm font-medium surface-alt peer-checked:ring-2 transition-all" style="--tw-ring-color:${state.settings.partnerBColor}">
+                  ${escapeHtml(state.settings.partnerBName)}
+                </div>
+              </label>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1">Message / Story Narration</label>
+            <textarea id="entText" rows="5" required placeholder="Paste a message you sent each other, or write your side of how it felt..." class="w-full px-3.5 py-2.5 rounded-2xl surface-alt font-prose text-sm leading-relaxed focus:outline-none resize-y">${escapeHtml(existing?.text || '')}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1">Original Timestamp / Source Label (optional)</label>
+            <input id="entLabel" type="text" value="${escapeHtml(existing?.sourceLabel || '')}" placeholder="e.g., From WhatsApp • 11:42 PM" class="w-full px-3 py-2 rounded-xl surface-alt text-sm focus:outline-none" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full surface-alt text-sm">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-full text-sm font-semibold text-white" style="background-color: var(--accent-warm);">${existing ? 'Save Changes' : 'Save to Episode'}</button>
+          </div>
+        </form>
+      `);
+    };
+
+    window.submitEntry = async function(e, editId) {
+      e.preventDefault();
+      const existing = editId ? state.entries.find(m => m.id === editId) : null;
+      const pov = document.querySelector('input[name="povChoice"]:checked')?.value || 'A';
+      const entry = {
+        id: existing ? existing.id : uid('ent'),
+        episodeId: document.getElementById('entEp').value,
+        pov,
+        text: document.getElementById('entText').value.trim(),
+        sourceLabel: document.getElementById('entLabel').value.trim(),
+        starred: existing ? !!existing.starred : false,
+        reactions: existing ? (existing.reactions || {}) : {},
+        createdAt: existing ? existing.createdAt : Date.now(),
+      };
+      if (existing) {
+        const idx = state.entries.findIndex(m => m.id === editId);
+        state.entries[idx] = entry;
+      } else {
+        state.entries.push(entry);
+      }
+      await saveRecord('entries', entry);
+      closeModal();
+      renderCurrentView();
+      showToast(existing ? 'Entry updated!' : 'Saved to your story!', 'success');
+    };
+
+    // Modal: Partner Settings & Backup
+    window.openSettingsModal = function() {
+      const s = state.settings;
+      openModal(`
+        <form onsubmit="submitSettings(event)" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-semibold">Story &amp; Partner Settings</h3>
+            <button type="button" onclick="closeModal()" class="text-muted p-1">✕</button>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1">Series Title</label>
+            <input id="setTitle" type="text" value="${escapeHtml(s.title)}" required class="w-full px-3 py-2 rounded-xl surface-alt text-sm focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1">Subtitle / Tagline</label>
+            <input id="setSubtitle" type="text" value="${escapeHtml(s.subtitle)}" class="w-full px-3 py-2 rounded-xl surface-alt text-sm focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-secondary mb-1">Partner A Name</label>
+              <div class="flex items-center gap-2">
+                <input id="setColorA" type="color" value="${s.partnerAColor}" class="w-9 h-9 rounded-lg border-0 bg-transparent cursor-pointer shrink-0" />
+                <input id="setNameA" type="text" value="${escapeHtml(s.partnerAName)}" required class="w-full px-3 py-2 rounded-xl surface-alt text-sm focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-secondary mb-1">Partner B Name</label>
+              <div class="flex items-center gap-2">
+                <input id="setColorB" type="color" value="${s.partnerBColor}" class="w-9 h-9 rounded-lg border-0 bg-transparent cursor-pointer shrink-0" />
+                <input id="setNameB" type="text" value="${escapeHtml(s.partnerBName)}" required class="w-full px-3 py-2 rounded-xl surface-alt text-sm focus:outline-none" />
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-secondary mb-1">Story Start Date / Anniversary</label>
+            <input id="setStartDate" type="date" value="${s.startDate || ''}" class="w-full px-3 py-2 rounded-xl surface-alt text-sm focus:outline-none" />
+          </div>
+
+          <div class="pt-3 border-t border-theme space-y-2">
+            <p class="text-xs font-semibold uppercase tracking-wider text-muted">Backup &amp; Print</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportBackup()" class="px-3.5 py-2 rounded-full surface-alt text-xs font-medium hover:opacity-80">↓ Export JSON Backup</button>
+              <label class="px-3.5 py-2 rounded-full surface-alt text-xs font-medium hover:opacity-80 cursor-pointer">
+                ↑ Import Backup
+                <input type="file" accept="application/json" onchange="importBackup(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="closeModal(); setTimeout(() => window.print(), 200)" class="px-3.5 py-2 rounded-full surface-alt text-xs font-medium hover:opacity-80">⎙ Print Story</button>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-3">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full surface-alt text-sm">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-full text-sm font-semibold text-white" style="background-color: var(--accent-warm);">Save Settings</button>
+          </div>
+        </form>
+      `);
+    };
+
+    window.submitSettings = async function(e) {
+      e.preventDefault();
+      state.settings = {
+        id: 'main',
+        title: document.getElementById('setTitle').value.trim(),
+        subtitle: document.getElementById('setSubtitle').value.trim(),
+        partnerAName: document.getElementById('setNameA').value.trim(),
+        partnerAColor: document.getElementById('setColorA').value,
+        partnerBName: document.getElementById('setNameB').value.trim(),
+        partnerBColor: document.getElementById('setColorB').value,
+        startDate: document.getElementById('setStartDate').value,
+      };
+      await saveRecord('settings', state.settings);
+      closeModal();
+      renderHeaderAndSettings();
+      renderCurrentView();
+      showToast('Settings saved!', 'success');
+    };
+
+    // --- Export / Import JSON ---
+    window.exportBackup = function() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        settings: state.settings,
+        seasons: state.seasons,
+        episodes: state.episodes,
+        entries: state.entries,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `our-story-series-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup downloaded!', 'success');
+    };
+
+    window.importBackup = async function(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (data.settings) {
+          state.settings = { ...state.settings, ...data.settings, id: 'main' };
+          await saveRecord('settings', state.settings);
+        }
+        if (Array.isArray(data.seasons)) {
+          state.seasons = data.seasons;
+          for (const s of data.seasons) await saveRecord('seasons', s);
+        }
+        if (Array.isArray(data.episodes)) {
+          state.episodes = data.episodes;
+          for (const e of data.episodes) await saveRecord('episodes', e);
+        }
+        if (Array.isArray(data.entries)) {
+          state.entries = data.entries;
+          for (const m of data.entries) await saveRecord('entries', m);
+        }
+        closeModal();
+        renderHeaderAndSettings();
+        renderCurrentView();
+        showToast('Story backup restored!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Invalid backup file.', 'error');
+      }
+    };
+
+    // Start the app
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
+```
